@@ -35,6 +35,35 @@ Phiên bản gốc dành cho các hệ điều hành dựa trên Linux (Ubuntu, 
 
 ---
 
+## 📂 Cấu trúc dự án (Project Structure)
+Dành cho các nhà phát triển muốn đóng góp hoặc mở rộng tính năng:
+-   `CAM-HUNTER-WINDOWS/main.py`: Chứa logic giao diện (CLI), điều hướng menu và xử lý hiển thị kết quả.
+-   `CAM-HUNTER-WINDOWS/core/scanner.py`: **Trái tim của ứng dụng**. Chứa class `CamScanner` xử lý:
+    -   `get_cam_links()`: Logic cào (scraping) nội dung web và lọc IP rác.
+    -   `scan_google()`: Logic xử lý Google Dorking.
+    -   `check_security()`: Logic kiểm tra mật khẩu yếu (Brute-force nhẹ).
+-   `output/`: Thư mục lưu trữ kết quả đầu ra.
+
+---
+
+## 🗺️ Lộ trình phát triển (Developer Roadmap)
+Nếu bạn muốn mở rộng công cụ này, đây là những hướng đi gợi ý:
+
+### 1. Mở rộng nguồn dữ liệu (Data Sources)
+Hiện tại công cụ chủ yếu lấy từ Insecam. Bạn có thể mở rộng thêm bằng cách viết thêm các phương thức cào dữ liệu từ:
+-   **Shodan API / Censys API:** Lấy dữ liệu trực tiếp từ các bộ máy tìm kiếm thiết bị IoT.
+-   **Zoomeye:** Một nguồn dữ liệu camera cực lớn khác.
+
+### 2. Nâng cấp bộ lọc (Filtering AI)
+-   Phát triển thêm logic nhận diện hãng camera dựa trên tiêu đề trang hoặc cấu trúc HTML đặc thù (Banner Grabbing).
+-   Thêm tính năng chụp ảnh màn hình tự động (Screenshot) bằng thư viện `OpenCV` hoặc `Playwright`.
+
+### 3. Tăng cường Bảo mật & Quét
+-   Thêm nhiều bộ mẫu mật khẩu (Credentials) cho các hãng đặc thù như Hikvision, Dahua.
+-   Viết thêm module kiểm tra lỗi CVE phổ biến của camera.
+
+---
+
 ## ⚖️ Miễn trừ trách nhiệm (Legal Disclaimer)
 **CAM-HUNTER** được cung cấp cho mục đích nghiên cứu và giáo dục về an ninh mạng. 
 - Chúng tôi **không khuyến khích** và **không chịu trách nhiệm** cho bất kỳ hành động truy cập trái phép hoặc vi phạm quyền riêng tư của người khác. 
